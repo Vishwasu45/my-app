@@ -1,0 +1,13 @@
+<div class="chat-container">
+  <div class="messages">
+    <div *ngFor="let message of messages" [ngClass]="message.sender">
+      <span class="message-text">{{ message.text }}</span>
+      <span class="timestamp">{{ message.timestamp | date:'shortTime' }}</span>
+    </div>
+  </div>
+
+  <div class="input-container">
+    <input [(ngModel)]="userInput" (keyup.enter)="sendMessage()" placeholder="Type a message..." />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>

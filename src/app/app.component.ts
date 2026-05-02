@@ -1,13 +1,43 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
+interface Message {
+  text: string;
+  sender: 'assistant';
+  timestamp: Date;
+}
 
 @Component({
-  selector: 'app-root',
+  selector: 'app-chat-assistant',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [CommonModule, ChatAssistantComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
-export class AppComponent {
-  title = 'my-app';
+export class ChatAssistantComponent {
+  messages: Message[] = [];
+  userInput: string = '';
+
+  sendMessage() {
+    if (this.userInput.trim()) {
+      const userMessage: Message = {
+        text: this.userInput,
+        sender: 'user',
+        timestamp: new Date()
+      };
+
+      this.messages.push(userMessage);
+      this.userInput = '';
+
+      // Simulate a response from the assistant
+      setTimeout(() => {
+        const assistantMessage: Message = {
+          text: 'This is a mock response from the assistant.',
+          sender: 'assistant',
+          timestamp: new Date()
+        };
+        this.messages.push(assistantMessage);
+      }, 1000);
+    }
+  }
 }
